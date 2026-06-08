@@ -4,6 +4,8 @@
 <link href="/static/record/css/style.css" rel="stylesheet" type="text/css" media="all" />
 <script src="/static/record/js/echarts.min.js" charset="utf-8"></script>
 <link rel="stylesheet" href="/static/record/css/comon0.css">
+<!-- 嵌入式适配：限制宽度≤1632，纵向可滚动 -->
+<link rel="stylesheet" href="/static/record/css/embed-fit.css?v=1">
 <script type="text/javascript" src="/static/record/js/jquery.js"></script>
 <script type="text/javascript" src="/static/record/js/base.js"></script>
 
@@ -84,7 +86,7 @@
     <div class="mrbox_top_midd">
 
         <div class="rbottom_box1">
-            <h2 class="tith2" style="color: white">实时流量速率</h2>
+            <h2 class="tith2" style="color: white">流量检测速率</h2>
             <div id="lpeftmidbot" class="prbottom_box1cont"></div>
         </div>
 
@@ -92,17 +94,17 @@
             <h2 class="tith2" style="color: white">信息汇总</h2>
             <div id="prbottom_box3" class="prbottom_box3cont">
                 <div class="rbottom_box3_col1">
-                    <h2 class="tith3" style="color: white">平均流量速率</h2>
+                    <h2 class="tith3" style="color: white">平均检测速率</h2>
                     <p id="randomNumber1" class="random-number" style="font-family: 'myFont', sans-serif;"></p>
                     <!-- <p class="unit">MB/s</p> -->
                 </div>
                 <div class="rbottom_box3_col2">
-                    <h2 class="tith3" style="color: white">平均流量速率</h2>
+                    <h2 class="tith3" style="color: white">平均每检测用时</h2>
                     <p id="randomNumber2" class="random-number" style="font-family: 'myFont', sans-serif;"></p>
                     <!-- <p class="unit">条</p> -->
                 </div>
                 <div class="rbottom_box3_col3">
-                    <h2 class="tith3" style="color: white">平均流量速率</h2>
+                    <h2 class="tith3" style="color: white">异常检测正确率</h2>
                     <p id="randomNumber3" class="random-number" style="font-family: 'myFont', sans-serif;"></p>
                     <!-- <p class="unit">%</p> -->
                 </div>
@@ -110,7 +112,7 @@
         </div>
 
         <div class="rbottom_box2">
-            <h2 class="tith2" style="color: white">异常检测正确率(每100条流)</h2>
+            <h2 class="tith2" style="color: white">异常检测正确率</h2>
             <div id="prbottom_box1" class="prbottom_box1cont"></div>
         </div>
 

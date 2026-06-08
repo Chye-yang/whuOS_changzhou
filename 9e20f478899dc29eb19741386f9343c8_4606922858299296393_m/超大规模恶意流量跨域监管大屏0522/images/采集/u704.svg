@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="240px" height="1078px" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <path d="M 0 0  L 239 0  L 239 1078  L 0 1078  L 0 0  Z " fill-rule="nonzero" fill="#052852" stroke="none" />
+    <path d="M 239.5 0  L 239.5 1078  " stroke-width="1" stroke="#197dea" fill="none" stroke-opacity="0.298039215686275" />
+  </g>
+</svg>

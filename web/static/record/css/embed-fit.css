@@ -1,0 +1,56 @@
+/* ===================================================================
+ * 嵌入式适配样式（record 系列：异常检测页）
+ * 目标：页面嵌入外层导航栏 iframe 时，宽度限制在 1632px 以内，
+ *      高度不再铺满视口，改为按内容自适应、纵向可滚动。
+ * 仅调整尺寸与滚动行为，保持原有大屏深蓝配色不变。
+ * 该文件需在 style.css、comon0.css 之后引入以覆盖原始规则。
+ * =================================================================== */
+
+/* 1. 根容器：解除 100% 视口高度与隐藏溢出，限制最大宽度，允许纵向滚动 */
+html,
+body {
+  height: auto !important;
+  min-height: 100% !important;
+  width: 100% !important;
+  max-width: 1632px !important;
+  margin: 0 auto !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background-size: cover !important;
+}
+
+/* 2. body 下各浮动模块依赖 height:100% 撑高，这里给主体一个明确高度，
+ *    保证 float 三栏（左侧 left1 / 中部 mrbox_top_midd / 右侧 mrbox prbox）正常排布，
+ *    超出部分由 body 纵向滚动。高度按 1632 宽度下的合理比例设定。 */
+.bnt {
+  height: 80px !important;
+  width: 100% !important;
+}
+
+/* 3. 左侧列 */
+.left1.pleft1 {
+  height: 900px !important;
+}
+
+/* 4. 中部统计列 */
+.mrbox_top_midd {
+  height: 900px !important;
+}
+
+/* 5. 右侧恶意流量分析列：原 height:228% 依赖父级，固定化避免错位 */
+.mrbox.prbox {
+  height: 880px !important;
+}
+.mrbox_top_right {
+  height: 100% !important;
+}
+
+/* 6. 滚动条样式恢复可用宽度 */
+::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background: rgba(2, 166, 181, 0.6) !important;
+}

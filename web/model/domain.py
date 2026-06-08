@@ -50,22 +50,22 @@ def findList(param):
         floatList.append(float(var[0]))
     resultList = []
     if not strList:
-        resultList.append("0.00" + "TB")
+        resultList.append("0.00" + "Tb")
     elif strList[-1][0] == 0:
-        resultList.append("0.00" + "TB")
+        resultList.append("0.00" + "Tb")
     else:
-        resultList.append(str(float("%.3g" % (float(strList[-1][0])))) + "TB")
+        resultList.append(str(float("%.3g" % (float(strList[-1][0])))) + "Tb")
     if not floatList:
-        resultList.append("0.00" + "TB")
-        resultList.append("0.00" + "TB")
-        resultList.append("0.00" + "TB")
-        resultList.append("0.00" + "TB")
-        resultList.append("0.00" + "TB")
+        resultList.append("0.00" + "Tb")
+        resultList.append("0.00" + "Tb")
+        resultList.append("0.00" + "Tb")
+        resultList.append("0.00" + "Tb")
+        resultList.append("0.00" + "Tb")
     else:
-        resultList.append(str(float("%.3g" % (np.mean(floatList)))) + "TB")
-        resultList.append(str(float("%.3g" % (np.max(floatList)))) + "TB")
-        resultList.append(str(float("%.3g" % (np.min(floatList)))) + "TB")
-        resultList.append(str(float("%.3g" % (np.sum(floatList)))) + "TB")
+        resultList.append(str(float("%.3g" % (np.mean(floatList)))) + "Tb")
+        resultList.append(str(float("%.3g" % (np.max(floatList)))) + "Tb")
+        resultList.append(str(float("%.3g" % (np.min(floatList)))) + "Tb")
+        resultList.append(str(float("%.3g" % (np.sum(floatList)))) + "Tb")
         resultList.append(str(float("%.3g" % (np.std(floatList)))))
     resultList.append(str(param))
     return resultList

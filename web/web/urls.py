@@ -27,6 +27,7 @@ urlpatterns = [
     # record
     url(r'^record_speed', record.record_speed),
     url(r'^record_ping', record.record_ping),
+    url(r'^record_detection_stats', record.record_detection_stats),
     url(r'^record', views.record),
     url(r'^0record', views.record_empty),
     # url(r'^identify', views.identify),

@@ -23,6 +23,8 @@
   <script src="../static/domain/js/chartMap.js"></script>
   <link rel="stylesheet" type="text/css" href="../static/domain/css/visual.css?v=2016s1020" />
   <link rel="stylesheet" type="text/css" href="../static/domain/css/index.css?v=112" />
+  <!-- 嵌入式适配：限制宽度≤1632，纵向可滚动 -->
+  <link rel="stylesheet" type="text/css" href="../static/domain/css/embed-fit.css?v=1" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 </head>
 
@@ -205,16 +207,16 @@
       <div class="visual_conTop">
         <div class="visual_conTop_box visual_conTop1">
           <div>
-            <h3>TCP占比</h3>
+            <h3>国际域数量统计</h3>
             <p id="mainTop2">0</p>
             <div class="conTop_smil">
-              <a class="xd">%</a>
+              <a class="xd">个</a>
             </div>
           </div>
         </div>
         <div class="visual_conTop_box visual_conTop2">
           <div>
-            <h3>UDP占比</h3>
+            <h3>TCP占比</h3>
             <p id="mainTop4">0</p>
             <div class="conTop_smil">
               <a class="xd">%</a>
@@ -278,8 +280,8 @@
         }],
         yAxis: [{
           type: 'value',
-          max: 2500,
-          interval: 500,
+          max: 1500,
+          interval: 300,
           axisTick: { show: false },
           axisLine: { lineStyle: { color: '#57617B' } },
           axisLabel: { margin: 10, textStyle: { fontSize: 10, color: '#fff' }, formatter: '{value}GB' },
@@ -400,7 +402,7 @@
         return rows.map(row => {
           // 假设数据在第一列，并进行计算
           const value = parseFloat(row.split(',')[0]);
-          return value;
+          return value / 2;
         });
       }
 

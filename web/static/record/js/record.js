@@ -30,6 +30,9 @@ function zeroPad(n) {
 record_speed_number = []
 
 
+
+
+
 function record_speed() {
     $.ajax({
         url: "/record_speed/",
@@ -305,126 +308,11 @@ function record_speed() {
 //     })
 // }
 
-speed_ping_number = []
+// ============================================================
+// 注意：异常检测正确率折线图由 record_detection.js 处理
+// 不要在此文件中操作 prbottom_box1 元素，避免冲突
+// ============================================================
 
-function speed_ping() {
-    $.ajax({
-        url: "/record_ping/", //别忘了加双引号
-        type: "GET",
-        success: function (list) {
-            // 初始化回放队列数目
-            var myChart = echarts.init(document.getElementById('prbottom_box1'));
-
-            var XData = [];
-            // var YData = ['100','102','104','106','108'];
-            var date = new Date();
-            var now = date.getHours().toString() + ':' + date.getMinutes().toString() + ':' + date.getSeconds().toString();
-            var t_s = date.getTime();
-            var newt = new Date();
-            if (speed_ping_number.length > 0) {
-                speed_ping_number.shift()
-                $.each(list, function (i, n) {
-                    XData.push(setDate(now, 3 * (list.length - i - 1), false));
-                    if (i === (speed_ping_number.length)) {
-                        speed_ping_number.push(parseFloat(n))
-                    }
-                });
-            } else {
-                $.each(list, function (i, n) {
-                    XData.push(setDate(now, 3 * (list.length - i - 1), false));
-                    speed_ping_number.push(parseFloat(n))
-                });
-            }
-
-            option = {
-                color: ['#d2d17c', '#7fd7b1', '#5578cf', '#5ebbeb', '#d16ad8', '#f8e19a', '#00b7ee', '#81dabe', '#5fc5ce'],
-                backgroundColor: 'rgba(1,202,217,.2)',
-                grid: {
-                    left: 20,
-                    right: 30,
-                    top: 0,
-                    bottom: 20
-                },
-                legend: {
-                    top: 5,
-
-                    textStyle: {
-                        fontSize: 10,
-                        color: 'rgba(255,255,255,.6)'
-                    }
-                },
-                grid: {
-                    left: 20,
-                    right: 30,
-                    top: 40,
-                    bottom: 10,
-                    containLabel: true
-                },
-                toolbox: {
-                    feature: {
-                        saveAsImage: {}
-                    }
-                },
-                xAxis: {
-                    type: 'category',
-                    boundaryGap: false,
-                    axisLine: {
-                        lineStyle: {
-                            color: 'rgba(255,255,255,.2)'
-                        }
-                    },
-                    splitLine: {
-                        lineStyle: {
-                            color: 'rgba(255,255,255,.1)'
-                        }
-                    },
-                    axisLabel: {
-                        color: "rgba(255,255,255,.7)"
-                    },
-                    data: XData
-                },
-                yAxis: {
-                    type: 'value',
-                    min: '90',
-                    max: '100',
-                    axisLine: {
-                        lineStyle: {
-                            color: 'rgba(255,255,255,.2)'
-                        }
-                    },
-                    name: '%',
-                    splitLine: {
-                        lineStyle: {
-                            color: 'rgba(255,255,255,.1)'
-                        }
-                    },
-                    axisLabel: {
-                        color: "rgba(255,255,255,.7)"
-                    },
-                },
-                series: [
-                    {
-                        type: 'line',
-                        data: speed_ping_number,
-                        smooth: true,
-                    }
-                ]
-            };
-            myChart.setOption(option);
-
-        }, error: function (XMLHttpRequest, textStatus, errorThrown) {
-            // 状态码
-            console.log(XMLHttpRequest.status);
-            // 状态
-            console.log(XMLHttpRequest.readyState);
-            // 错误信息
-            console.log(textStatus);
-        }
-    })
-}
-
+// 启动流量检测速率更新
 record_speed();
 setInterval(record_speed, 3000);
-
-speed_ping();
-setInterval(speed_ping, 3000);
